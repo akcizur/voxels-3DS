@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0f15" />
+    <meta name="description" content="Reál 3D Builder – moderní mobilní blokový 3D editor architektury." />
+    <title>Reál 3D Builder — Dark Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="theme-dark">
+    <div id="app">
+      <header class="topbar">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="brand-copy"><strong>reál<span>3D</span></strong><small>BUILDER / STUDIO</small></div>
+        </div>
+        <div class="project-name-wrap">
+          <div class="project-file-icon" data-icon="cube" data-icon-size="17"></div>
+          <input id="project-name" class="project-name" value="Nový projekt" aria-label="Název projektu" maxlength="60" />
+          <span id="save-status" class="save-status"><i></i> Uloženo</span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="undo-btn" aria-label="Zpět" title="Zpět (Ctrl+Z)" disabled><span data-icon="undo"></span></button>
+          <button class="icon-button" id="redo-btn" aria-label="Znovu" title="Znovu (Ctrl+Shift+Z)" disabled><span data-icon="redo"></span></button>
+          <span class="top-action-divider"></span>
+          <button class="icon-button top-more" id="settings-btn" aria-label="Nastavení" title="Nastavení"><span data-icon="settings"></span></button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <div id="viewport" class="viewport" aria-label="3D pracovní plocha">
+          <div class="viewport-wash"></div>
+          <div class="viewport-vignette"></div>
+          <div class="view-tools">
+            <div class="viewcube" aria-label="Orientace pohledu">
+              <button data-view="top" aria-label="Pohled shora" title="Shora">TOP</button>
+              <button data-view="front" aria-label="Pohled zepředu" title="Zepředu">FRONT</button>
+              <button data-view="side" aria-label="Boční pohled" title="Z boku">SIDE</button>
+            </div>
+            <button class="view-tool" id="fit-view" aria-label="Zaměřit stavbu" title="Zaměřit stavbu"><span data-icon="focus" data-icon-size="19"></span></button>
+          </div>
+          <div class="scene-hud">
+            <div class="hud-chip"><span class="status-dot"></span><span id="mode-label">PŘIPRAVENO</span></div>
+            <div class="hud-separator"></div>
+            <div class="hud-text"><span id="block-count">0 dílů</span><span class="hud-divider">/</span><span id="grid-label">MŘÍŽKA 1U</span></div>
+          </div>
+          <div id="placement-hint" class="placement-hint" hidden><span class="hint-cross" data-icon="crosshair"></span><span>Umístění dílu</span><button id="rotate-ghost" class="rotate-ghost-button" type="button" aria-label="Otočit náhled o 90 stupňů"><span data-icon="rotate" data-icon-size="15"></span> 90°</button><button id="confirm-placement" type="button"><span data-icon="check" data-icon-size="15"></span> Umístit</button></div>
+          <div id="empty-hint" class="empty-hint">
+            <div class="empty-cube"><span></span><span></span><span></span></div>
+            <div class="empty-eyebrow"><span></span> NOVÁ SCÉNA</div>
+            <strong>Vytvořte něco skutečného.</strong>
+            <p>Začněte základním blokem. Každý díl přesně zapadne do modulární mřížky.</p>
+            <button id="empty-add" class="primary-button"><span data-icon="plus" data-icon-size="17"></span> Přidat první díl</button>
+          </div>
+          <div class="canvas-label"><span class="canvas-label-dot"></span> 3D VIEWPORT <span class="canvas-label-separator">/</span> PERSPEKTIVA</div>
+          <div class="viewport-corner-mark" aria-hidden="true">R<span>3D</span></div>
+        </div>
+
+        <aside id="drawer" class="drawer" aria-hidden="true">
+          <div class="drawer-head">
+            <div><small id="drawer-eyebrow">KNIHOVNA</small><h2 id="drawer-title">Díly</h2></div>
+            <button class="icon-button close-drawer" id="close-drawer" aria-label="Zavřít"><span data-icon="close"></span></button>
+          </div>
+          <div id="drawer-content" class="drawer-content"></div>
+        </aside>
+        <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+        <div id="context-bar" class="context-bar" hidden>
+          <div class="context-name"><span class="context-swatch" id="selected-swatch"></span><div><strong id="selected-title">Kostka 1×1</strong><small id="selected-meta">Vrstva 0 · Odemčeno</small></div></div>
+          <div class="context-actions">
+            <button id="duplicate-btn" aria-label="Duplikovat" title="Duplikovat"><span data-icon="copy"></span></button>
+            <button id="rotate-btn" aria-label="Otočit o 90°" title="Otočit o 90°"><span data-icon="rotate"></span></button>
+            <button id="lock-btn" aria-label="Zamknout" title="Zamknout"><span data-icon="unlock"></span></button>
+            <button id="delete-btn" class="danger-action" aria-label="Smazat" title="Smazat"><span data-icon="trash"></span></button>
+          </div>
+        </div>
+
+        <nav class="bottom-dock" aria-label="Hlavní nástroje">
+          <button class="dock-item" data-panel="parts"><span class="dock-icon" data-icon="grid" data-icon-size="21"></span><span>Díly</span></button>
+          <button class="dock-item add-item" id="add-mode-btn"><span class="dock-icon" data-icon="plus" data-icon-size="23"></span><span>Přidat</span></button>
+          <button class="dock-item" data-panel="scene"><span class="dock-icon" data-icon="layers" data-icon-size="21"></span><span>Scéna</span></button>
+          <button class="dock-item" data-panel="export"><span class="dock-icon" data-icon="download" data-icon-size="21"></span><span>Export</span></button>
+        </nav>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <input id="project-file" type="file" accept="application/json,.json" hidden />
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
