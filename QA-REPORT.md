@@ -5,6 +5,7 @@
 - Dependency installation is now reproducible with the committed npm lockfile and `npm ci`; the Pages workflow uses the same locked installation.
 - Regression suite: **14/14 passed**, including tests that GLB/STL exports reject empty and fully hidden scenes before creating a worker.
 - Production build: **passed** with Vite 6.4.6. The app code is split into a 57.12 kB chunk; the separate Three.js vendor chunk is 548.95 kB (135.96 kB gzip) and still triggers Vite's advisory size warning.
+- GitHub Actions run `51678721781` passed setup, `npm ci`, tests, build, and artifact upload on the feature ref; Pages deployment was correctly skipped. Post-merge run `51678589951` passed the same checks and deployed Pages successfully.
 - Browser smoke test: fresh isolated browser loads the page with **0 console errors**. First-block placement updates the scene count, and exporting an empty scene shows the expected error instead of starting the worker.
 - Responsive smoke test: no horizontal overflow at 360, 390, or 430 CSS px; the main icon controls measure at least 48 × 48 px at 360 px width.
 - External Google Fonts requests and the missing favicon exposed by the first smoke test were removed; a local SVG favicon and system font stack are used.

@@ -24,11 +24,13 @@ Audit zdrojů zahrnul `package.json`, `.github/workflows/deploy.yml`, jádro edi
 
 ## Zjištění a doporučení
 
-### P0 — deterministický build a CI (opraveno, čeká na CI běh)
+### P0 — deterministický build a CI (opraveno a ověřeno)
 
-Původní workflow končilo v `actions/setup-node`, protože npm cache očekávala lockfile, který chyběl. Nyní je přidán `package-lock.json`, jediným správcem balíčků je npm a workflow i Windows start skripty instalují přes `npm ci`. Pull requesty do `main` spouštějí test/build, ale nespouštějí Pages deployment. Concurrency group je oddělená podle refu, takže ověřovací běh PR nezruší současný Pages deployment z `main`.
+Původní workflow končilo v `actions/setup-node`, protože npm cache očekávala lockfile, který chyběl. Nyní je přidán `package-lock.json`, jediným správcem balíčků je npm a workflow i Windows start skripty instalují přes `npm ci`. Pull requesty do `main` spouštějí test/build, ale nespouštějí Pages deployment. GitHub Actions běh `51678721781` potvrdil instalaci, testy, build a artifact upload na feature refu; deployment byl přeskočen. Po sloučení hlavní běh `51678589951` úspěšně prošel a nasadil Pages.
 
-**Kritérium přijetí:** `npm ci`, `npm test` a `npm run build` prošly lokálně; potvrdit zelený GitHub Actions běh po odeslání větve.
+Po nalezení souběhu mezi ověřovacím během a deploymentem byl concurrency group izolován podle Git refu v navazující změně; cílem je zabránit tomu, aby testovací běh jiné větve rušil deployment `main`.
+
+**Kritérium přijetí:** čistá lokální instalace, test/build na GitHubu i post-merge Pages deployment úspěšně proběhly.
 
 ### P1 — otestovat hranice projektu, persistenci a export
 
