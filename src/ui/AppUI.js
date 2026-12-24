@@ -273,7 +273,7 @@ export class AppUI {
 
   renderExportPanel() {
     $('#drawer-content').innerHTML = `
-      <div class="export-intro"><div class="export-symbol"><span data-icon="box3d" data-icon-size="25"></span></div><strong>Připravit model pro další použití</strong><p>Export se počítá mimo hlavní vlákno, aby pracovní plocha zůstala plynulá.</p></div>
+      <div class="export-intro"><div class="export-symbol"><span data-icon="box3d" data-icon-size="25"></span></div><strong>Připravit model pro další použití</strong><p>Export zahrnuje pouze viditelné díly a počítá se mimo hlavní vlákno, aby pracovní plocha zůstala plynulá.</p></div>
       <div class="export-options">
         <button class="export-card" data-export="glb"><span class="export-file-icon"><span data-icon="box3d"></span></span><span><strong>GLB</strong><small>Prohlížeče, Blender, 3D aplikace</small></span><i data-icon="download"></i></button>
         <button class="export-card" data-export="stl"><span class="export-file-icon stl">STL</span><span><strong>STL</strong><small>3D tisk · jednotky v milimetrech</small></span><i data-icon="download"></i></button>

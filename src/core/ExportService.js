@@ -1,4 +1,4 @@
-import { PARTS, LAYER_HEIGHT, effectiveSize } from './GridMath.js';
+import { LAYER_HEIGHT, effectiveSize } from './GridMath.js';
 
 let taskSequence = 0;
 
@@ -47,10 +47,10 @@ export class ExportService {
 
   async export(blocks, format, unitScaleMm = 8) {
     if (!['glb', 'stl'].includes(format)) throw new Error('Neznámý formát.');
-    if (!blocks.length) throw new Error('Scéna neobsahuje žádné díly.');
+    const payload = this.prepare(blocks);
+    if (!payload.length) throw new Error('Scéna neobsahuje žádné viditelné díly k exportu.');
     const worker = this.getWorker();
     const id = ++taskSequence;
-    const payload = this.prepare(blocks);
     const buffer = await new Promise((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
       worker.postMessage({ id, format, blocks: payload, unitScaleMm });

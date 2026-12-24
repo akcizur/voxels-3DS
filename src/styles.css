@@ -11,7 +11,7 @@
   --red: #c84e49;
   --shadow: 0 16px 48px rgba(36, 52, 65, .14), 0 2px 8px rgba(36, 52, 65, .06);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-synthesis: none;
 }
 * { box-sizing: border-box; }
@@ -35,11 +35,11 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .brand-mark span:nth-child(2) { left: 0; top: 11px; background: #d98250; }
 .brand-mark span:nth-child(3) { left: 14px; top: 11px; background: #e7a477; }
 .brand-copy { display: flex; flex-direction: column; line-height: .96; }
-.brand-copy strong { font-family: 'Space Grotesk', sans-serif; font-size: 19px; letter-spacing: -.8px; font-weight: 700; }
+.brand-copy strong { font-family: system-ui, sans-serif; font-size: 19px; letter-spacing: -.8px; font-weight: 700; }
 .brand-copy strong span { color: var(--accent); margin-left: 2px; }
 .brand-copy small { font-size: 8px; letter-spacing: 2.45px; font-weight: 700; color: #89949e; margin-top: 5px; }
 .project-name-wrap { min-width: 0; display: flex; align-items: center; gap: 12px; flex: 1; }
-.project-name { border: 0; background: transparent; padding: 8px 0; color: #35414b; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; width: min(250px, 42vw); outline: none; }
+.project-name { border: 0; background: transparent; padding: 8px 0; color: #35414b; font-family: system-ui, sans-serif; font-weight: 600; font-size: 15px; width: min(250px, 42vw); outline: none; }
 .project-name:focus { border-bottom: 1px solid var(--accent); }
 .save-status { font-size: 11px; color: #87929b; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .save-status i { width: 6px; height: 6px; background: #73a58e; border-radius: 50%; display: inline-block; }
@@ -79,7 +79,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .empty-cube span:nth-child(1) { left: 19px; top: 1px; background: rgba(255,255,255,.65); }
 .empty-cube span:nth-child(2) { left: 4px; top: 25px; background: rgba(217,226,233,.5); }
 .empty-cube span:nth-child(3) { left: 34px; top: 25px; background: rgba(232,238,242,.85); }
-.empty-hint strong { color: #64727d; font-family: 'Space Grotesk',sans-serif; font-size: 15px; }
+.empty-hint strong { color: #64727d; font-family: system-ui, sans-serif; font-size: 15px; }
 .empty-hint p { color: #95a0a9; font-size: 11px; line-height: 1.55; margin: 7px 0 17px; }
 .primary-button { background: #d9763a; color: #fff; border: 0; border-radius: 12px; padding: 12px 18px; font-size: 11px; font-weight: 700; box-shadow: 0 7px 18px rgba(190,95,43,.2); cursor: pointer; }
 .primary-button:hover { background: #c76530; }
@@ -107,12 +107,12 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .drawer.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
 .drawer-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 16px; border-bottom: 1px solid #edf0f2; }
 .drawer-head small { display: block; color: #a0aab1; font-size: 8px; font-weight: 700; letter-spacing: 1.7px; }
-.drawer-head h2 { font-family: 'Space Grotesk',sans-serif; font-size: 19px; letter-spacing: -.5px; margin: 4px 0 0; }
+.drawer-head h2 { font-family: system-ui, sans-serif; font-size: 19px; letter-spacing: -.5px; margin: 4px 0 0; }
 .close-drawer { font-size: 26px; color: #8d98a1; }
 .drawer-content { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 18px 20px 20px; scrollbar-width: thin; scrollbar-color: #d5dce1 transparent; }
 .drawer-section-label, .settings-label { color: #a3adb5; font-size: 8px; font-weight: 700; letter-spacing: 1.35px; margin: 2px 0 13px; }
 .part-section { margin-bottom: 20px; }
-.part-section h3 { font-family: 'Space Grotesk',sans-serif; font-size: 12px; margin: 0 0 10px; color: #53616c; }
+.part-section h3 { font-family: system-ui, sans-serif; font-size: 12px; margin: 0 0 10px; color: #53616c; }
 .part-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
 .part-card { min-width: 0; min-height: 112px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 3px; padding: 10px; border: 1px solid #e8edf0; border-radius: 13px; background: #f9fafb; text-align: left; cursor: pointer; transition: border .18s, background .18s; }
 .part-card:hover { border-color: #d4dce2; background: #fff; }
@@ -140,7 +140,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 
 .scene-overview { display: flex; gap: 10px; margin-bottom: 22px; }
 .scene-overview div { flex: 1; padding: 13px; background: #f5f7f8; border: 1px solid #edf0f2; border-radius: 12px; display: flex; flex-direction: column; gap: 3px; }
-.scene-overview strong { font-family: 'Space Grotesk',sans-serif; font-size: 20px; }
+.scene-overview strong { font-family: system-ui, sans-serif; font-size: 20px; }
 .scene-overview span { font-size: 9px; color: #98a2aa; }
 .scene-list-heading { display: flex; justify-content: space-between; align-items: center; color: #a1abb3; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; margin-bottom: 9px; }
 .scene-list-heading button { border: 0; background: transparent; color: #cc713c; font-size: 9px; cursor: pointer; }
@@ -169,7 +169,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 
 .export-intro { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 0 17px; }
 .export-symbol { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #cf713a; background: #fff1e7; font-size: 24px; margin-bottom: 12px; }
-.export-intro strong { font-family: 'Space Grotesk',sans-serif; font-size: 13px; }
+.export-intro strong { font-family: system-ui, sans-serif; font-size: 13px; }
 .export-intro p { margin: 6px 0 0; color: #96a0a8; font-size: 10px; line-height: 1.55; }
 .export-options { display: flex; flex-direction: column; gap: 8px; }
 .export-card { display: flex; gap: 11px; align-items: center; padding: 11px; border: 1px solid #e8edef; border-radius: 13px; background: #fff; text-align: left; cursor: pointer; }
@@ -214,7 +214,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .confirm-overlay { position: fixed; z-index: 110; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(32,43,52,.35); backdrop-filter: blur(5px); }
 .confirm-card { width: min(340px,100%); border: 1px solid #e7ecef; border-radius: 18px; padding: 22px; background: #fff; box-shadow: var(--shadow); text-align: center; }
 .confirm-mark { width: 34px; height: 34px; display: grid; place-items: center; margin: 0 auto 12px; border-radius: 50%; background: #fff0ed; color: #c65e54; font-weight: 700; }
-.confirm-card strong { font-family: 'Space Grotesk',sans-serif; font-size: 14px; }
+.confirm-card strong { font-family: system-ui, sans-serif; font-size: 14px; }
 .confirm-card p { color: #929da6; font-size: 10px; line-height: 1.5; }
 .confirm-actions { display: flex; gap: 8px; margin-top: 18px; }
 .confirm-actions button { flex: 1; height: 40px; border-radius: 10px; font-size: 10px; font-weight: 700; cursor: pointer; }
@@ -384,7 +384,7 @@ body.haptic-pulse .status-dot { animation: hapticFlash .16s ease-out; }
   --text-strong: #f2f6fb;
   --text-soft: #a4b1bf;
   --stroke: rgba(153, 175, 197, .15);
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 html, body { background: var(--surface-0); color: var(--ink); }
 body { background: var(--surface-0); color: var(--ink); }
