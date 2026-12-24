@@ -26,7 +26,7 @@ Audit zdrojů zahrnul `package.json`, `.github/workflows/deploy.yml`, jádro edi
 
 ### P0 — deterministický build a CI (opraveno, čeká na CI běh)
 
-Původní workflow končilo v `actions/setup-node`, protože npm cache očekávala lockfile, který chyběl. Nyní je přidán `package-lock.json`, jediným správcem balíčků je npm a workflow i Windows start skripty instalují přes `npm ci`. Pull requesty do `main` spouštějí test/build, ale nespouštějí Pages deployment.
+Původní workflow končilo v `actions/setup-node`, protože npm cache očekávala lockfile, který chyběl. Nyní je přidán `package-lock.json`, jediným správcem balíčků je npm a workflow i Windows start skripty instalují přes `npm ci`. Pull requesty do `main` spouštějí test/build, ale nespouštějí Pages deployment. Concurrency group je oddělená podle refu, takže ověřovací běh PR nezruší současný Pages deployment z `main`.
 
 **Kritérium přijetí:** `npm ci`, `npm test` a `npm run build` prošly lokálně; potvrdit zelený GitHub Actions běh po odeslání větve.
 
