@@ -1,6 +1,16 @@
 # QA report – Reál 3D Builder / Dark Studio
 
-## Checks completed in the build workspace
+## Verification update — 2026-12-24
+
+- Dependency installation is now reproducible with the committed npm lockfile and `npm ci`; the Pages workflow uses the same locked installation.
+- Regression suite: **14/14 passed**, including tests that GLB/STL exports reject empty and fully hidden scenes before creating a worker.
+- Production build: **passed** with Vite 6.4.6. The app code is split into a 57.12 kB chunk; the separate Three.js vendor chunk is 548.95 kB (135.96 kB gzip) and still triggers Vite's advisory size warning.
+- Browser smoke test: fresh isolated browser loads the page with **0 console errors**. First-block placement updates the scene count, and exporting an empty scene shows the expected error instead of starting the worker.
+- Responsive smoke test: no horizontal overflow at 360, 390, or 430 CSS px; the main icon controls measure at least 48 × 48 px at 360 px width.
+- External Google Fonts requests and the missing favicon exposed by the first smoke test were removed; a local SVG favicon and system font stack are used.
+- Physical device checks and opening GLB/STL in external 3D tools remain unverified.
+
+## Historical checks from the prior QA pass
 
 - JavaScript syntax check (`node --check`) across the app, UI modules, core modules, worker and tests: passed.
 - Node test suite: **12/12 passed**. Includes grid snapping, rotation, collisions, support, STL exposed-face generation and the local SVG icon helper.
@@ -16,7 +26,7 @@
 - Three.js scene palette updated for Dark Studio; the distance-faded anti-aliased shader grid, PCF soft shadow receiver, shadow intensity, selected outlines and mint ghost preview are configured.
 - Existing project JSON import limits, visibility filtering, ghost placement rotation, integer grid and export geometry code remain in place.
 
-## Checks not completed
+## Checks not completed during the prior QA pass
 
 - `npm install` / `npm run build` could not complete because the npm registry hostname could not be resolved (`EAI_AGAIN registry.npmjs.org`). No successful Vite production build is claimed.
 - No live WebGL interaction test completed because Three.js could not be installed in this workspace.

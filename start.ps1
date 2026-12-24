@@ -5,6 +5,6 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
 }
 if (-not (Test-Path 'node_modules')) {
     Write-Host 'Installing dependencies...' -ForegroundColor Cyan
-    npm install
+    npm ci
 }
 npm run dev -- --open

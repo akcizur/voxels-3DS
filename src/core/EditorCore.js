@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
   PARTS, LAYER_HEIGHT, PALETTE, effectiveSize, snapAnchor, buildOccupancy,
-  validatePlacement, makeBlock, cloneBlock, rotateBlock90,
+  validatePlacement, makeBlock, cloneBlock, rotateBlock90, cellsForBlock, packCell,
 } from './GridMath.js';
 import { CommandHistory } from './CommandHistory.js';
 import { HapticBridge } from './HapticBridge.js';
@@ -775,7 +775,10 @@ export class EditorCore {
       if (!check.valid) { skipped += 1; continue; }
       this.blocks.set(block.id, block);
       this.createOrUpdateBlockMesh(block);
-      this.rebuildOccupancy();
+      for (const [x, y, z] of cellsForBlock(block)) {
+        const key = packCell(x, y, z);
+        if (key !== null) this.occupancy.set(key, block.id);
+      }
     }
     this.history.clear();
     this.selectBlock(null);

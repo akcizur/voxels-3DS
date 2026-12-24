@@ -9,10 +9,10 @@ Mobilně orientovaný blokový 3D editor postavený na Three.js. Tento balíček
 3. Spusťte `start.bat` nebo v PowerShellu `./start.ps1`.
 4. Při prvním spuštění se nainstalují závislosti a Vite otevře lokální adresu.
 
-Ruční spuštění:
+Ruční spuštění (uzamčené verze závislostí):
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -58,8 +58,9 @@ src/
     icons.js             Lokální SVG ikony a jejich hydratace
   styles.css             Responzivní Dark Studio UI kit
 public/reference/        41 obrázků z dodaného archivu
- tests/gridmath.test.js  Testy matematického jádra
-  tests/ui-icons.test.js Testy lokální SVG sady ikon
+ tests/gridmath.test.js       Testy matematického jádra
+ tests/export-service.test.js Testy exportních dat a prázdných scén
+ tests/ui-icons.test.js       Testy lokální SVG sady ikon
 ```
 
 ## Poznámky k rozsahu prototypu
@@ -73,7 +74,7 @@ Workflow `.github/workflows/deploy.yml` sestaví aplikaci a publikuje `dist` na 
 
 ## Dark Studio UI kit (2026)
 
-The editor now ships with a dark-first component skin built on CSS design tokens and a local inline-SVG icon set (Lucide-style stroke icons; no external icon CDN or additional runtime dependency). The UI kit includes glass panels, keyboard/focus states, mobile-safe touch targets, responsive drawers, searchable parts, export cards, scene rows, status chips, confirmation overlays, and reduced-motion support.
+The editor now ships with a dark-first component skin built on CSS design tokens and a local inline-SVG icon set (Lucide-style stroke icons; no external icon CDN or font request, and no additional runtime dependency). The UI kit includes glass panels, keyboard/focus states, mobile-safe touch targets, responsive drawers, searchable parts, export cards, scene rows, status chips, confirmation overlays, and reduced-motion support.
 
 The Three.js viewport uses a dark radial stage, a distance-faded anti-aliased shader grid, higher-contrast selection edges, translucent mint placement previews, and a soft PCF directional shadow pass on the receiving ground plane. Scene rendering remains demand-driven; shadow maps are refreshed when the model changes.
 
